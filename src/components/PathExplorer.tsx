@@ -15,7 +15,7 @@ const statusOptions: { id: StatusFilter; label: string }[] = [
 ];
 
 const chipBase = "rounded-full border px-3 py-1.5 text-sm transition-colors";
-const chipActive = "border-accent bg-accent text-accent-ink";
+const chipActive = "border-accent-fill bg-accent-fill text-accent-ink";
 const chipIdle = "border-line bg-paper text-ink-soft hover:border-accent/50 hover:text-ink";
 
 export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: Track[] }) {
@@ -83,7 +83,7 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
             aria-valuenow={doneCount}
           >
             <div
-              className="h-full rounded-full bg-accent transition-[width] duration-300"
+              className="h-full rounded-full bg-accent-fill transition-[width] duration-300"
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -120,7 +120,7 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索课程标题或目标，例如：循环、电路、AI"
-            className="min-h-12 w-full rounded-2xl border border-line bg-paper pr-4 pl-11 text-sm outline-none placeholder:text-ink-soft/70 focus:border-accent"
+            className="search-input min-h-12 w-full rounded-2xl border border-line bg-paper pr-4 pl-11 text-sm outline-none focus:border-accent"
           />
         </label>
 
@@ -211,7 +211,7 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
                       >
                         <span
                           className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-bold ${
-                            isDone ? "bg-accent text-accent-ink" : "bg-ground-2 text-ink"
+                            isDone ? "bg-accent-fill text-accent-ink" : "bg-ground-2 text-ink"
                           }`}
                         >
                           {isDone ? (

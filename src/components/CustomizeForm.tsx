@@ -51,7 +51,7 @@ export function CustomizeForm() {
                 type="button"
                 className={`rounded-full border px-3 py-2 text-sm ${
                   interest === item.id
-                    ? "border-accent bg-accent text-accent-ink"
+                    ? "border-accent-fill bg-accent-fill text-accent-ink"
                     : "border-line bg-ground"
                 }`}
                 aria-pressed={interest === item.id}

@@ -82,7 +82,7 @@ export function ProgressSummary({ total }: { total: number }) {
         aria-valuenow={Math.min(count, total)}
       >
         <div
-          className="h-full rounded-full bg-accent transition-[width] duration-300"
+          className="h-full rounded-full bg-accent-fill transition-[width] duration-300"
           style={{ width: `${percent}%` }}
         />
       </div>

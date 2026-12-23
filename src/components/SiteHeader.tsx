@@ -32,7 +32,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-[color-mix(in_srgb,var(--ground)_88%,transparent)] backdrop-blur-md">
+    <header className="site-header sticky top-0 z-30">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link
           href="/"

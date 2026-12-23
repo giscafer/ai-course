@@ -42,7 +42,7 @@ export default function MaterialsPage() {
             <ul className="mb-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
               {group.items.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
                   {item}
                 </li>
               ))}

@@ -135,7 +135,7 @@ export default async function LessonPage({
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex gap-2 rounded-xl border border-accent/25 bg-accent/5 p-4">
+            <div className="mt-5 flex gap-2 rounded-xl border border-accent-fill/25 bg-accent-fill/5 p-4">
               <CheckCircle size={21} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
               <p className="m-0 leading-7">
                 <span className="font-semibold">怎样算上完：</span>
@@ -170,7 +170,7 @@ export default async function LessonPage({
             <ul className="m-0 grid list-none gap-2 text-ink-soft">
               {lesson.materials.map((item) => (
                 <li key={item} className="flex gap-2 leading-7">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -196,7 +196,7 @@ export default async function LessonPage({
             <ul className="m-0 grid list-none gap-2 text-ink-soft">
               {lesson.parentPrep.map((item) => (
                 <li key={item} className="flex gap-2 leading-7">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
                   {item}
                 </li>
               ))}

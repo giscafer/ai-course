@@ -84,7 +84,7 @@ export default function HomePage() {
 
         <aside className="paper relative overflow-hidden p-6">
           <div
-            className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-accent/10"
+            className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-accent-fill/10"
             aria-hidden="true"
           />
           <div className="relative flex items-center gap-3">
