@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, Circle } from "@phosphor-icons/react";
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 const KEY = "ai_course_done";
 const EVENT = "ai-course-progress";
@@ -33,7 +33,11 @@ function parseDone(raw: string) {
 
 function useDoneList() {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  return parseDone(raw);
+  return useMemo(() => parseDone(raw), [raw]);
+}
+
+export function useDoneSlugs() {
+  return useDoneList();
 }
 
 function writeDone(next: string[]) {
@@ -61,17 +65,33 @@ export function ProgressToggle({ slug }: { slug: string }) {
 }
 
 export function ProgressSummary({ total }: { total: number }) {
-  const count = useDoneList().length;
+  const count = new Set(useDoneList()).size;
+  const percent = total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0;
 
   return (
-    <p className="m-0 text-sm text-ink-soft">
-      本机进度 {count} / {total} 课
-    </p>
+    <div className="max-w-sm">
+      <p className="m-0 text-sm text-ink-soft">
+        本机进度 <span className="font-semibold text-ink">{count} / {total}</span> 课
+      </p>
+      <div
+        className="mt-2 h-2 overflow-hidden rounded-full bg-ground-2"
+        role="progressbar"
+        aria-label="课程完成进度"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={Math.min(count, total)}
+      >
+        <div
+          className="h-full rounded-full bg-accent transition-[width] duration-300"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
   );
 }
 
 export function LessonDoneMark({ slug }: { slug: string }) {
   const done = useDoneList().includes(slug);
   if (!done) return null;
-  return <span className="text-ok text-sm font-semibold">已上完</span>;
+  return <span className="badge badge-accent">已上完</span>;
 }

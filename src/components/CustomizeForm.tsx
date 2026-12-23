@@ -24,6 +24,7 @@ export function CustomizeForm() {
       }),
     [grade, interest, weeklyMinutes, hasTablet, hasBlocks],
   );
+  const selectedInterest = interests.find((item) => item.id === interest);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
@@ -53,6 +54,7 @@ export function CustomizeForm() {
                     ? "border-accent bg-accent text-accent-ink"
                     : "border-line bg-ground"
                 }`}
+                aria-pressed={interest === item.id}
                 onClick={() => setInterest(item.id)}
               >
                 {item.label}
@@ -92,6 +94,9 @@ export function CustomizeForm() {
       </form>
 
       <div className="grid gap-4">
+        <p className="m-0 text-sm text-ink-soft" aria-live="polite">
+          当前方案：{grade} · 兴趣「{selectedInterest?.label}」· 每周 {plan.weeklyLessons} 课，共 4 周
+        </p>
         {plan.weeks.map((week) => (
           <section key={week.week} className="paper p-5">
             <h2 className="mt-0 mb-3 text-lg">第 {week.week} 周</h2>

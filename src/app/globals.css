@@ -62,10 +62,35 @@ body {
   margin: 0;
   min-height: 100dvh;
   background:
-    radial-gradient(circle at top left, rgb(13 107 99 / 0.08), transparent 32%),
+    radial-gradient(circle at 8% -5%, rgb(13 107 99 / 0.12), transparent 35%),
+    radial-gradient(circle at 95% 0%, rgb(196 73 29 / 0.08), transparent 26%),
     var(--ground);
   color: var(--ink);
   font-family: var(--font-noto), "Noto Sans SC", sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 a {
@@ -96,6 +121,44 @@ textarea {
   box-shadow: var(--shadow);
 }
 
+.paper-hover {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.paper-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 22px 46px rgb(26 36 33 / 0.12);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--ground-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.badge-accent {
+  background: color-mix(in srgb, var(--accent) 14%, var(--ground));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -117,6 +180,7 @@ textarea {
 .btn-primary {
   background: var(--pop);
   color: var(--pop-ink);
+  box-shadow: 0 8px 18px rgb(196 73 29 / 0.22);
 }
 
 .btn-primary:hover {
@@ -146,7 +210,32 @@ textarea {
     scroll-behavior: auto;
   }
 
-  .btn {
+  .btn,
+  .paper-hover,
+  .skip-link {
     transition: none;
+  }
+
+  .paper-hover:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .paper {
+    border-color: #c5d2cc;
+    box-shadow: none;
+    break-inside: avoid;
   }
 }

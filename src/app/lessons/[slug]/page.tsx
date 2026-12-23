@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+  Lightbulb,
+  ShieldCheck,
+  Target,
+  Warning,
+} from "@phosphor-icons/react/dist/ssr";
 import { CopyButton } from "@/components/CopyButton";
 import { ProgressToggle } from "@/components/ProgressToggle";
 import { getAdjacentLessons, getLesson, lessons } from "@/data/lessons";
@@ -17,7 +26,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const lesson = getLesson(slug);
-  return { title: lesson?.title ?? "课程" };
+  if (!lesson) return { title: "课程" };
+
+  const track = getTrack(lesson.track);
+  return {
+    title: lesson.title,
+    description: `${lesson.oneLiner} ${lesson.objective}`,
+    keywords: [lesson.title, track?.title ?? "", "家庭科创课", "科创教案"].filter(Boolean),
+    alternates: { canonical: `/lessons/${lesson.slug}` },
+    openGraph: {
+      title: `${lesson.title} · 第 ${lesson.number} 课`,
+      description: `${lesson.oneLiner} ${lesson.objective}`,
+    },
+  };
 }
 
 export default async function LessonPage({
@@ -33,96 +54,183 @@ export default async function LessonPage({
   const { prev, next } = getAdjacentLessons(lesson.slug);
 
   return (
-    <main className="wrap py-10">
+    <main id="main-content" className="wrap py-10">
+      <nav aria-label="面包屑" className="no-print mb-5 text-sm text-ink-soft">
+        <Link href="/path" className="hover:text-ink">
+          课程路径
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        {track ? (
+          <>
+            <Link href={`/tracks/${track.id}`} className="hover:text-ink">
+              {track.title}
+            </Link>
+            <span className="mx-2" aria-hidden="true">
+              /
+            </span>
+          </>
+        ) : null}
+        <span aria-current="page">第 {lesson.number} 课</span>
+      </nav>
+
       <p className="kicker">
         第 {lesson.number} 课 · {track?.title}
       </p>
       <h1 className="mt-0 mb-3 text-3xl md:text-4xl">{lesson.title}</h1>
       <p className="mt-0 mb-6 max-w-2xl text-lg leading-8 text-ink-soft">{lesson.oneLiner}</p>
 
-      <div className="mb-8 flex flex-wrap gap-3 text-sm">
-        <span className="rounded-full bg-ground-2 px-3 py-1">{lesson.ages}</span>
-        <span className="rounded-full bg-ground-2 px-3 py-1">{lesson.minutes} 分钟</span>
-        <span className="rounded-full bg-ground-2 px-3 py-1">带走：{lesson.takeaway}</span>
+      <div className="mb-8 flex flex-wrap gap-2 text-sm">
+        <span className="badge badge-accent">{lesson.ages}</span>
+        <span className="badge">{lesson.minutes} 分钟</span>
+        <span className="badge">带走：{lesson.takeaway}</span>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <section className="paper p-6">
-          <h2 className="mt-0">上课流程</h2>
-          <ol className="m-0 grid list-none gap-4 p-0">
-            {lesson.steps.map((step, index) => (
-              <li key={step.title} className="grid gap-1 border-b border-line pb-4 last:border-0 last:pb-0">
-                <p className="m-0 font-semibold">
-                  {index + 1}. {step.title}
-                  <span className="ml-2 text-sm font-normal text-ink-soft">{step.minutes} 分钟</span>
-                </p>
-                <p className="m-0 leading-7 text-ink-soft">{step.detail}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+      <section className="paper mb-4 flex gap-3 border-l-4 border-l-accent p-5">
+        <Target size={24} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <div>
+          <h2 className="mt-0 mb-1 text-base font-semibold">本课目标</h2>
+          <p className="m-0 leading-7 text-ink-soft">{lesson.objective}</p>
+        </div>
+      </section>
 
-        <aside className="grid gap-4">
+      <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid content-start gap-4">
+          <section className="paper p-6">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="m-0 text-xl">上课流程</h2>
+              <span className="text-sm text-ink-soft">共 {lesson.minutes} 分钟</span>
+            </div>
+            <ol className="m-0 grid list-none gap-4 p-0">
+              {lesson.steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="flex gap-3 border-b border-line pb-4 last:border-0 last:pb-0"
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ground-2 text-sm font-bold">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="m-0 text-base font-semibold">{step.title}</h3>
+                      <span className="shrink-0 text-xs text-ink-soft">{step.minutes} 分钟</span>
+                    </div>
+                    <p className="mt-1 mb-0 leading-7 text-ink-soft">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="paper p-6">
+            <h2 className="card-title">
+              <Warning size={21} className="text-pop" aria-hidden="true" />
+              卡住了怎么办
+            </h2>
+            <ul className="m-0 grid list-none gap-3 p-0">
+              {lesson.stuck.map((item) => (
+                <li key={item} className="rounded-xl bg-ground p-3 leading-7 text-ink-soft">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 flex gap-2 rounded-xl border border-accent/25 bg-accent/5 p-4">
+              <CheckCircle size={21} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+              <p className="m-0 leading-7">
+                <span className="font-semibold">怎样算上完：</span>
+                {lesson.doneWhen}
+              </p>
+            </div>
+          </section>
+
+          <section className="paper p-6">
+            <h2 className="card-title">
+              <Lightbulb size={21} className="text-accent" aria-hidden="true" />
+              学有余力再挑战
+            </h2>
+            <p className="m-0 leading-7 text-ink-soft">{lesson.extend}</p>
+          </section>
+
+          <section className="paper p-6">
+            <h2 className="m-0 mb-3 text-xl">用 AI 改这节课</h2>
+            <p className="mt-0 text-ink-soft">
+              把年级、兴趣补进提示词，再交给模型。要求它改主题，但不要改掉这一课要练的能力。
+            </p>
+            <pre className="overflow-x-auto rounded-xl bg-ground p-4 text-sm leading-6 whitespace-pre-wrap">
+              {lesson.aiPrompt}
+            </pre>
+            <CopyButton text={lesson.aiPrompt} />
+          </section>
+        </div>
+
+        <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start">
           <section className="paper p-5">
-            <h2 className="mt-0 text-lg">材料</h2>
-            <ul className="mb-0 grid gap-2 pl-5 text-ink-soft">
+            <h2 className="card-title">材料</h2>
+            <ul className="m-0 grid list-none gap-2 text-ink-soft">
               {lesson.materials.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} className="flex gap-2 leading-7">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  {item}
+                </li>
               ))}
             </ul>
           </section>
+
+          <section className="paper border-l-4 border-l-pop p-5">
+            <h2 className="card-title">
+              <ShieldCheck size={21} className="text-pop" aria-hidden="true" />
+              安全提醒
+            </h2>
+            <ul className="m-0 grid list-none gap-2 text-ink-soft">
+              {lesson.safety.map((item) => (
+                <li key={item} className="leading-7">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section className="paper p-5">
-            <h2 className="mt-0 text-lg">课前准备</h2>
-            <ul className="mb-0 grid gap-2 pl-5 text-ink-soft">
+            <h2 className="card-title">课前准备</h2>
+            <ul className="m-0 grid list-none gap-2 text-ink-soft">
               {lesson.parentPrep.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} className="flex gap-2 leading-7">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  {item}
+                </li>
               ))}
             </ul>
           </section>
         </aside>
       </div>
 
-      <section className="paper mt-4 p-6">
-        <h2 className="mt-0">卡住了怎么办</h2>
-        <ul className="grid gap-2 pl-5 leading-7 text-ink-soft">
-          {lesson.stuck.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="mb-0 font-medium">怎样算上完：{lesson.doneWhen}</p>
-      </section>
-
-      <section className="paper mt-4 p-6">
-        <h2 className="mt-0">用 AI 改这节课</h2>
-        <p className="text-ink-soft">
-          把年级、兴趣补进提示词，再交给模型。要求它改主题，但不要改掉这一课要练的能力。
-        </p>
-        <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl bg-ground p-4 text-sm leading-6">
-          {lesson.aiPrompt}
-        </pre>
-        <CopyButton text={lesson.aiPrompt} />
-      </section>
-
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="no-print mt-6 flex flex-wrap items-center gap-3">
         <ProgressToggle slug={lesson.slug} />
         <p className="m-0 text-sm text-ink-soft">{lesson.nextHint}</p>
       </div>
 
-      <nav className="mt-8 flex flex-wrap justify-between gap-3">
+      <nav className="no-print mt-8 flex flex-wrap justify-between gap-3" aria-label="课程翻页">
         {prev ? (
           <Link href={`/lessons/${prev.slug}`} className="btn btn-ghost">
+            <ArrowLeft size={17} />
             上一课：{prev.title}
           </Link>
         ) : (
-          <span />
+          <Link href="/path" className="btn btn-ghost">
+            <ArrowLeft size={17} />
+            返回课程路径
+          </Link>
         )}
         {next ? (
           <Link href={`/lessons/${next.slug}`} className="btn btn-primary">
             下一课：{next.title}
+            <ArrowRight size={17} />
           </Link>
         ) : (
           <Link href="/customize" className="btn btn-primary">
             去定制下一阶段
+            <ArrowRight size={17} />
           </Link>
         )}
       </nav>

@@ -3,6 +3,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "家长指南",
+  description:
+    "家长怎么教家庭科创课：一次只练一种能力，先猜再试只改一处，每课留下一件作品，AI 只当备课助手。",
+  alternates: { canonical: "/guide" },
 };
 
 const principles = [
@@ -24,10 +27,18 @@ const principles = [
   },
 ];
 
+const safetyRules = [
+  "电路只用低压电池盒和小灯泡，不碰插座、充电电器和家电内部。",
+  "剪刀、美工刀、打孔器和热熔胶由家长操作，孩子负责设计和组装。",
+  "水盆实验铺毛巾，水不入口；实验结束先擦干手，再碰电器。",
+  "AI 课由家长操作账号，不输入真实姓名、学校、住址，不上传孩子正脸照片。",
+];
+
 export default function GuidePage() {
   return (
-    <main className="wrap py-10">
-      <h1 className="mt-0 mb-3 text-3xl">家长怎么教</h1>
+    <main id="main-content" className="wrap py-10">
+      <p className="kicker">给家长的备课说明</p>
+      <h1 className="mt-0 mb-3 text-3xl md:text-4xl">家长怎么教</h1>
       <p className="mt-0 mb-8 max-w-2xl text-lg leading-8 text-ink-soft">
         你不需要先成为机器人老师。你需要的是稳定的上课节奏，以及忍住不把答案直接做出来。
       </p>
@@ -52,11 +63,25 @@ export default function GuidePage() {
         </ol>
       </section>
 
+      <section className="paper mt-4 p-6">
+        <h2 className="mt-0">家里的四条安全底线</h2>
+        <ul className="mb-0 grid gap-3 leading-7 text-ink-soft md:grid-cols-2">
+          {safetyRules.map((rule) => (
+            <li key={rule} className="flex gap-2">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pop" aria-hidden="true" />
+              {rule}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="paper p-5">
           <h2 className="mt-0 text-lg">适合怎样开始</h2>
           <p className="leading-7 text-ink-soft">
-            一年级从第 1 课走到纸桥、身体编程和沉浮即可，屏幕课可以晚一点。二年级按 24 课顺序走。三年级以上仍建议从身体编程复习，再进入 Python。
+            一年级先做第 1–7 课的身体与动手任务，再从「科创小项目」里挑沉浮、植物观察来做；Scratch
+            和 Python 可以晚一点。二年级按 24 课顺序走到 AI 单元，Python 三课如果吃力，可以等三年级再补。
+            三年级以上可以压缩前面的入门，把时间放在 Python 和 AI。
           </p>
           <Link href="/path" className="btn btn-primary">
             打开课程路径
@@ -65,7 +90,8 @@ export default function GuidePage() {
         <article className="paper p-5">
           <h2 className="mt-0 text-lg">怎样用 AI 定制</h2>
           <p className="leading-7 text-ink-soft">
-            每课页底部都有提示词。也可以去定制工坊，填年级、兴趣和每周时间，生成 4 周安排，再交给 AI 改写成更贴孩子的版本。
+            每课页底部都有提示词。也可以去定制工坊，填年级、兴趣和每周时间，生成 4 周安排，再交给 AI
+            改写成更贴孩子的版本。
           </p>
           <Link href="/customize" className="btn btn-ghost">
             打开定制工坊

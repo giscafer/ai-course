@@ -4,6 +4,7 @@ export type TrackId =
   | "coding"
   | "science"
   | "ai"
+  | "python"
   | "showcase";
 
 export type InterestId = "animals" | "cars" | "space" | "drawing" | "games";
@@ -20,15 +21,18 @@ export type Lesson = {
   track: TrackId;
   title: string;
   oneLiner: string;
+  objective: string;
   ages: string;
   minutes: number;
   materials: string[];
+  safety: string[];
   takeaway: string;
   parentPrep: string[];
   steps: LessonStep[];
   stuck: string[];
   aiPrompt: string;
   doneWhen: string;
+  extend: string;
   nextHint: string;
 };
 

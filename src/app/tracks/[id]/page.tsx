@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LessonDoneMark } from "@/components/ProgressToggle";
 import { getLessonsByTrack } from "@/data/lessons";
 import { getTrack, tracks } from "@/data/tracks";
 
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const track = getTrack(id);
-  return { title: track?.title ?? "课程分段" };
+  if (!track) return { title: "课程分段" };
+  return {
+    title: track.title,
+    description: `${track.summary} ${track.forWhom}`,
+    alternates: { canonical: `/tracks/${track.id}` },
+  };
 }
 
 export default async function TrackPage({
@@ -26,23 +32,55 @@ export default async function TrackPage({
   const { id } = await params;
   const track = getTrack(id);
   if (!track) notFound();
+
   const trackLessons = getLessonsByTrack(track.id);
+  const trackIndex = tracks.findIndex((item) => item.id === track.id);
+  const totalMinutes = trackLessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
 
   return (
-    <main className="wrap py-10">
-      <p className="kicker">课程分段</p>
-      <h1 className="mt-0 mb-3 text-3xl">{track.title}</h1>
+    <main id="main-content" className="wrap py-10">
+      <nav aria-label="面包屑" className="mb-5 text-sm text-ink-soft">
+        <Link href="/path" className="hover:text-ink">
+          课程路径
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <span aria-current="page">{track.title}</span>
+      </nav>
+
+      <p className="kicker">阶段 {trackIndex + 1} · 课程分段</p>
+      <h1 className="mt-0 mb-3 text-3xl md:text-4xl">{track.title}</h1>
       <p className="mt-0 mb-2 max-w-2xl text-lg leading-8 text-ink-soft">{track.summary}</p>
-      <p className="mt-0 mb-8 text-sm text-ink-soft">{track.forWhom}</p>
+      <p className="mt-0 mb-8 text-sm text-ink-soft">
+        {track.forWhom} · 共 {trackLessons.length} 课 · 约 {totalMinutes} 分钟
+      </p>
+
       <ol className="m-0 grid list-none gap-3 p-0">
         {trackLessons.map((lesson) => (
           <li key={lesson.slug}>
-            <Link href={`/lessons/${lesson.slug}`} className="paper block p-5 no-underline">
-              <p className="m-0 text-sm text-ink-soft">
-                第 {lesson.number} 课 · {lesson.ages} · {lesson.minutes} 分钟
-              </p>
-              <h2 className="mt-1 mb-2 text-xl">{lesson.title}</h2>
-              <p className="m-0 text-ink-soft">{lesson.oneLiner}</p>
+            <Link
+              href={`/lessons/${lesson.slug}`}
+              className="paper paper-hover flex gap-4 p-5 no-underline"
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ground-2 text-sm font-bold">
+                {lesson.number}
+              </span>
+              <span className="min-w-0">
+                <span className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+                  <span>第 {lesson.number} 课</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{lesson.ages}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{lesson.minutes} 分钟</span>
+                  <LessonDoneMark slug={lesson.slug} />
+                </span>
+                <span className="mt-1 block text-xl font-semibold">{lesson.title}</span>
+                <span className="mt-1 block leading-7 text-ink-soft">{lesson.oneLiner}</span>
+                <span className="mt-2 block text-sm leading-6 text-ink-soft">
+                  目标：{lesson.objective}
+                </span>
+              </span>
             </Link>
           </li>
         ))}

@@ -16,7 +16,7 @@ export const tracks: Track[] = [
   {
     id: "coding",
     title: "编程思维",
-    summary: "从身体指令到 Scratch，再到 Python 海龟画图。先建立顺序、循环、条件。",
+    summary: "从身体指令到 Scratch，先建立顺序、循环、条件。孩子能看懂、修改并做出能玩的小游戏。",
     forWhom: "能听懂步骤、愿意在屏幕上试错的孩子",
   },
   {
@@ -30,6 +30,12 @@ export const tracks: Track[] = [
     title: "AI 启蒙",
     summary: "让孩子看见 AI 会分类、会犯错、会帮忙，同时知道最后拍板的是人。",
     forWhom: "已经会用平板，家长能坐在旁边的家庭",
+  },
+  {
+    id: "python",
+    title: "代码进阶",
+    summary: "把积木里的顺序、循环、条件迁移到 Python：海龟画图、变量计分，再把旧作品翻译成文字步骤。",
+    forWhom: "三年级起更轻松；二年级可由家长打字、孩子下指令",
   },
   {
     id: "showcase",

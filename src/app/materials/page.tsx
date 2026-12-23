@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "材料清单",
+  description:
+    "家庭科创课材料清单：从记录本、纸杯、纸板到低压电路、Scratch、Python 和 AI 工具，先准备第一组就能开课。",
+  alternates: { canonical: "/materials" },
 };
 
 const groups = [
@@ -25,23 +29,39 @@ const groups = [
 
 export default function MaterialsPage() {
   return (
-    <main className="wrap py-10">
-      <h1 className="mt-0 mb-3 text-3xl">材料清单</h1>
-      <p className="mt-0 mb-8 max-w-2xl text-ink-soft">
-        先准备第一组就能上前几课。电路材料等到第 13 课再拿出来，并且只使用低压电池盒。
+    <main id="main-content" className="wrap py-10">
+      <p className="kicker">开课前扫一眼</p>
+      <h1 className="mt-0 mb-3 text-3xl md:text-4xl">材料清单</h1>
+      <p className="mt-0 mb-8 max-w-2xl leading-7 text-ink-soft">
+        先准备第一组就能上前几课。电路材料等到「安全小电路」那课再拿出来，并且只使用低压电池盒。大部分材料都能用家里现成的东西替代。
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         {groups.map((group) => (
           <section key={group.title} className="paper p-5">
             <h2 className="mt-0 text-lg">{group.title}</h2>
-            <ul className="mb-0 grid gap-2 pl-5 leading-7 text-ink-soft">
+            <ul className="mb-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
               {group.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} className="flex gap-2">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  {item}
+                </li>
               ))}
             </ul>
           </section>
         ))}
       </div>
+
+      <section className="paper mt-4 border-l-4 border-l-pop p-5">
+        <h2 className="mt-0 text-lg">安全使用</h2>
+        <p className="mb-0 leading-7 text-ink-soft">
+          电池不放进嘴里，导线不咬，实验结束先拆电池；剪刀、打孔器和热熔胶由家长操作。没有专用套件也能上课，
+          需要替代方案时可以去
+          <Link href="/customize" className="mx-1 text-accent hover:underline">
+            定制工坊
+          </Link>
+          让 AI 帮你列替换清单。
+        </p>
+      </section>
     </main>
   );
 }
