@@ -28,7 +28,7 @@ export const tracks: Track[] = [
   {
     id: "ai",
     title: "AI 启蒙",
-    summary: "让孩子看见 AI 会分类、会犯错、会帮忙，同时知道最后拍板的是人。",
+    summary: "先弄清 AI 是什么，再认识豆包、DeepSeek 这类对话应用和小度这类语音助手，然后看 AI 如何分类、训练、创作和出错。",
     forWhom: "已经会用平板，家长能坐在旁边的家庭",
   },
   {

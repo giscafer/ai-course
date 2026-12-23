@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Info,
   Monitor,
+  MonitorPlay,
   ShieldCheck,
   TerminalWindow,
   UsersThree,
@@ -23,6 +24,7 @@ import {
   parentSupport,
   parentingBooks,
   softwareTools,
+  videoGroups,
   type AccessType,
   type CourseResource,
 } from "@/data/resources";
@@ -30,7 +32,7 @@ import {
 export const metadata: Metadata = {
   title: "资源与开放课程",
   description:
-    "Scratch、ScratchJr、Python、Teachable Machine 和 AI 工具的官方下载入口，国内外开放课程，以及家长课程、公益资源和育儿书单。",
+    "Scratch、ScratchJr、Python、Teachable Machine 和 AI 工具的官方下载入口，国内外开放课程，科学、编程与家庭教育视频，以及家长课程、公益资源和育儿书单。",
   alternates: { canonical: "/resources" },
 };
 
@@ -43,6 +45,11 @@ const sectionLinks = [
       (total, group) => total + group.courses.length,
       0,
     ),
+  },
+  {
+    id: "videos",
+    label: "视频资源",
+    count: videoGroups.reduce((total, group) => total + group.courses.length, 0),
   },
   { id: "parenting", label: "家长课堂", count: parentCourses.length + parentSupport.length },
   { id: "books", label: "家长书单", count: parentingBooks.length },
@@ -125,7 +132,7 @@ export default function ResourcesPage() {
         资源与开放课程
       </h1>
       <p className="mt-0 mb-0 max-w-3xl text-lg leading-8 text-ink-soft">
-        课程用到的软件官方入口、国内外学校的开放课程，以及家长自己可以先学的课程和书。
+        课程用到的软件官方入口、国内外学校的开放课程、按课程主题挑的视频资源，以及家长自己可以先学的课程和书。
         所有外链都指向来源网站；免费政策和课程内容以对方页面为准。
       </p>
 
@@ -301,8 +308,38 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <section id="videos" className="mt-16 scroll-mt-24">
+        <p className="kicker">03 · 视频资源</p>
+        <h2 className="mt-0 mb-2 text-2xl font-semibold tracking-tight">看一段演示，再动手做一次</h2>
+        <p className="m-0 max-w-3xl text-sm leading-7 text-ink-soft">
+          习惯先看视频再教的家长，可以从这里找演示和讲解。视频只是备课材料：挑一个 5–15 分钟的片段，
+          看完马上回到本周课程动手做一步；不要让孩子把播放列表当成课程本身。
+        </p>
+
+        <div className="mt-8 grid gap-8">
+          {videoGroups.map((group) => (
+            <div key={group.title}>
+              <h3 className="m-0 flex items-center gap-2 text-xl font-semibold">
+                <MonitorPlay size={21} className="text-accent" aria-hidden="true" />
+                {group.title}
+              </h3>
+              <p className="mt-1 mb-0 max-w-3xl text-sm leading-6 text-ink-soft">{group.description}</p>
+              <CourseList items={group.courses} />
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-4 flex max-w-3xl gap-2 text-xs leading-6 text-ink-soft">
+          <Info size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            带“需自行筛选”的入口是平台搜索结果，不是固定课程；先看标题、时长和发布时间，再决定是否给孩子看。
+            YouTube 在国内通常无法直接访问，不看也不影响完成课程。
+          </span>
+        </p>
+      </section>
+
       <section id="parenting" className="mt-16 scroll-mt-24">
-        <p className="kicker">03 · 家长课堂</p>
+        <p className="kicker">04 · 家长课堂</p>
         <h2 className="mt-0 mb-2 text-2xl font-semibold tracking-tight">先学怎么提问和回应</h2>
         <p className="m-0 max-w-3xl text-sm leading-7 text-ink-soft">
           你不需要先成为家庭教育专家。下面这些课程和公益资源，用来练三件事：先听孩子说完、描述具体行为、
@@ -341,7 +378,7 @@ export default function ResourcesPage() {
       </section>
 
       <section id="books" className="mt-16 scroll-mt-24">
-        <p className="kicker">04 · 家长书单</p>
+        <p className="kicker">05 · 家长书单</p>
         <h2 className="mt-0 mb-2 text-2xl font-semibold tracking-tight">挑一本，先读一章</h2>
         <p className="m-0 max-w-3xl text-sm leading-7 text-ink-soft">
           按“家长最容易马上用上”的问题来选，不用按顺序读完。下方链接指向豆瓣搜索，方便核对版本、目录和评价；

@@ -350,6 +350,181 @@ export const internationalCourseGroups: CourseGroup[] = [
   },
 ];
 
+export const videoGroups: CourseGroup[] = [
+  {
+    title: "配合课程：科学、编程与 AI",
+    description:
+      "中文视频为主。先想清楚是家长自己学怎么带，还是和孩子一起看一个步骤；一次看 5–15 分钟就够，看完马上动手。",
+    courses: [
+      {
+        name: "国家中小学智慧教育平台 · 课程教学",
+        provider: "教育部",
+        summary:
+          "按年级和学科找科学、信息科技、劳动等课程的微课和课堂实录；找与本课同主题的一节，看老师怎样开场、示范和收尾。",
+        href: "https://basic.smartedu.cn/syncClassroom",
+        access: "免费",
+        tags: ["微课", "小学到高中", "中文"],
+      },
+      {
+        name: "科普中国",
+        provider: "中国科协",
+        summary:
+          "大量 1–5 分钟的科普短视频，适合课前一问或课后延伸；用关键词搜索，不要让孩子一路连播。",
+        href: "https://www.kepuchina.cn/",
+        access: "免费",
+        tags: ["科普短视频", "中文"],
+      },
+      {
+        name: "中国科普博览",
+        provider: "中国科学院",
+        summary: "中科院的科普视频和专题，实验演示和科学史内容较多；适合先看现象，再回家做一遍。",
+        href: "https://www.kepu.net.cn/",
+        access: "免费",
+        tags: ["实验演示", "中文"],
+      },
+      {
+        name: "《我的牛顿教练》",
+        provider: "央视网",
+        summary:
+          "用体育项目讲力、速度、惯性和重心。做纸桥、橡皮筋小车、杠杆和弹射器（第 6–10 课）时看相关片段，再回到自己的作品。",
+        href: "https://search.cctv.com/search.php?qtext=%E6%88%91%E7%9A%84%E7%89%9B%E9%A1%BF%E6%95%99%E7%BB%83",
+        access: "免费",
+        tags: ["物理", "纪录片", "中文"],
+      },
+      {
+        name: "《门捷列夫很忙》",
+        provider: "央视网",
+        summary:
+          "用生活故事讲元素和材料；孩子对“东西由什么组成”感兴趣时挑相关一集，不必按顺序看。",
+        href: "https://search.cctv.com/search.php?qtext=%E9%97%A8%E6%8D%B7%E5%88%97%E5%A4%AB%E5%BE%88%E5%BF%99",
+        access: "免费",
+        tags: ["化学", "纪录片", "中文"],
+      },
+      {
+        name: "《被数学选中的人》",
+        provider: "央视网",
+        summary: "讲数学怎样进入测量、计时和工程问题，适合高年级孩子或家长先看。",
+        href: "https://search.cctv.com/search.php?qtext=%E8%A2%AB%E6%95%B0%E5%AD%A6%E9%80%89%E4%B8%AD%E7%9A%84%E4%BA%BA",
+        access: "免费",
+        tags: ["数学", "纪录片", "中文"],
+      },
+      {
+        name: "Bilibili 搜索：Scratch 少儿编程",
+        provider: "Bilibili",
+        summary:
+          "视频教程更新快，先挑 5 分钟以内、只讲一个积木的片段；看完让孩子在 Scratch 里做同一步（第 12–17 课），而不是照着视频抄完整个作品。",
+        href: "https://search.bilibili.com/all?keyword=Scratch%E5%B0%91%E5%84%BF%E7%BC%96%E7%A8%8B",
+        access: "免费",
+        tags: ["编程", "中文", "需自行筛选"],
+      },
+      {
+        name: "Bilibili 搜索：ScratchJr 教程",
+        provider: "Bilibili",
+        summary: "给一年级或更小的孩子找短教程，家长先看一遍，再决定给孩子看哪一段。",
+        href: "https://search.bilibili.com/all?keyword=ScratchJr%20%E6%95%99%E7%A8%8B",
+        access: "免费",
+        tags: ["低龄", "中文", "需自行筛选"],
+      },
+      {
+        name: "Bilibili 搜索：Teachable Machine 教程",
+        provider: "Bilibili",
+        summary:
+          "第 28、32 课想先看别人怎样采集样本、训练和测试时用；注意区分图像模型和声音模型，别把两者步骤混在一起。",
+        href: "https://search.bilibili.com/all?keyword=Teachable%20Machine%20%E6%95%99%E7%A8%8B",
+        access: "免费",
+        tags: ["AI", "中文", "需自行筛选"],
+      },
+      {
+        name: "Bilibili 搜索：小学科学实验 教学",
+        provider: "Bilibili",
+        summary:
+          "看老师怎样示范“先猜、再做、记录”（第 18–22 课），重点看提问和收尾，不只看实验成功的那一下。",
+        href: "https://search.bilibili.com/all?keyword=%E5%B0%8F%E5%AD%A6%E7%A7%91%E5%AD%A6%20%E5%AE%9E%E9%AA%8C%20%E6%95%99%E5%AD%A6",
+        access: "免费",
+        tags: ["科学实验", "中文", "需自行筛选"],
+      },
+    ],
+  },
+  {
+    title: "家长先看：怎么陪、怎么问",
+    description: "不用看完系列课，挑一个 5–15 分钟的片段，回到本周课程里试着用一次。",
+    courses: [
+      {
+        name: "国家中小学智慧教育平台 · 家庭教育",
+        provider: "教育部",
+        summary: "家庭教育公开课和微视频，按主题找一个短片，看完只在本周用一个小做法。",
+        href: "https://basic.smartedu.cn/family",
+        access: "免费",
+        tags: ["家庭教育", "中文"],
+      },
+      {
+        name: "Bilibili 搜索：如何陪孩子做科学实验",
+        provider: "Bilibili",
+        summary: "看别的家长和老师怎样准备材料、提问和收拾；只借一个做法，不照搬整套流程。",
+        href: "https://search.bilibili.com/all?keyword=%E5%A6%82%E4%BD%95%E9%99%AA%E5%AD%A9%E5%AD%90%E5%81%9A%E7%A7%91%E5%AD%A6%E5%AE%9E%E9%AA%8C",
+        access: "免费",
+        tags: ["家庭实验", "中文", "需自行筛选"],
+      },
+      {
+        name: "Bilibili 搜索：亲子沟通 正面管教",
+        provider: "Bilibili",
+        summary:
+          "找 5–15 分钟的家庭教育讲座片段；先看讲者怎么描述具体场景，再判断是否适合自己家，不急着报课买书。",
+        href: "https://search.bilibili.com/all?keyword=%E4%BA%B2%E5%AD%90%E6%B2%9F%E9%80%9A%20%E6%AD%A3%E9%9D%A2%E7%AE%A1%E6%95%99",
+        access: "免费",
+        tags: ["亲子沟通", "中文", "需自行筛选"],
+      },
+    ],
+  },
+  {
+    title: "英文视频节目（需能访问 YouTube）",
+    description:
+      "适合想顺便练英语或找更多实验演示的家庭。没有字幕时由家长先看，挑出能讲清楚的一小段。",
+    courses: [
+      {
+        name: "SciShow Kids",
+        provider: "SciShow",
+        summary: "面向 4–8 岁孩子的短科学视频，每集讲一个小问题，英文发音清楚。",
+        href: "https://www.youtube.com/@SciShowKids",
+        access: "免费",
+        tags: ["英文", "低龄", "需访问 YouTube"],
+      },
+      {
+        name: "Crash Course Kids",
+        provider: "Complexly",
+        summary: "小学科学系列动画，覆盖地球、生物、力和工程，单集较短。",
+        href: "https://www.youtube.com/@crashcoursekids",
+        access: "免费",
+        tags: ["英文", "小学科学", "需访问 YouTube"],
+      },
+      {
+        name: "TED-Ed",
+        provider: "TED",
+        summary: "动画讲解科学、数学和思维问题，单集 5 分钟左右；按兴趣挑题，适合高年级或家长先看。",
+        href: "https://www.youtube.com/@TEDEd",
+        access: "免费",
+        tags: ["英文", "动画讲解", "需访问 YouTube"],
+      },
+      {
+        name: "Code.org",
+        provider: "Code.org",
+        summary: "编程概念和 AI 主题的动画与短片，可配合不插电活动看。",
+        href: "https://www.youtube.com/@codeorg",
+        access: "免费",
+        tags: ["英文", "编程", "需访问 YouTube"],
+      },
+      {
+        name: "Scratch Team",
+        provider: "Scratch 基金会",
+        summary: "Scratch 官方频道，教程和活动视频；操作步骤以 Scratch 站内编辑器为准。",
+        href: "https://www.youtube.com/@ScratchTeam",
+        access: "免费",
+        tags: ["英文", "Scratch", "需访问 YouTube"],
+      },
+    ],
+  },
+];
+
 export const parentCourses: CourseResource[] = [
   {
     name: "Everyday Parenting: The ABCs of Child Rearing",
