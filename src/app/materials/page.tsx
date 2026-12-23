@@ -38,7 +38,7 @@ export default function MaterialsPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {groups.map((group) => (
           <section key={group.title} className="paper p-5">
-            <h2 className="mt-0 text-lg">{group.title}</h2>
+            <h2 className="mt-0 mb-3 text-lg">{group.title}</h2>
             <ul className="mb-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
               {group.items.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -52,7 +52,7 @@ export default function MaterialsPage() {
       </div>
 
       <section className="paper mt-4 border-l-4 border-l-pop p-5">
-        <h2 className="mt-0 text-lg">安全使用</h2>
+        <h2 className="mt-0 mb-3 text-lg">安全使用</h2>
         <p className="mb-0 leading-7 text-ink-soft">
           电池不放进嘴里，导线不咬，实验结束先拆电池；剪刀、打孔器和热熔胶由家长操作。没有专用套件也能上课，
           需要替代方案时可以去

@@ -178,7 +178,7 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
 
       {groups.length === 0 ? (
         <section className="paper p-8 text-center">
-          <h2 className="mt-0 text-lg">没有找到匹配的课程</h2>
+          <h2 className="mt-0 mb-2 text-lg">没有找到匹配的课程</h2>
           <p className="mb-4 text-ink-soft">换一个关键词，或清除筛选看看全部 24 课。</p>
           <button type="button" className="btn btn-ghost" onClick={resetFilters}>
             清除筛选

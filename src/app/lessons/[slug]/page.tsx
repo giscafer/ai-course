@@ -174,13 +174,15 @@ export default async function LessonPage({
 
           <section className="paper p-6">
             <h2 className="m-0 mb-3 text-xl">用 AI 改这节课</h2>
-            <p className="mt-0 text-ink-soft">
+            <p className="mt-0 mb-3 text-ink-soft">
               把年级、兴趣补进提示词，再交给模型。要求它改主题，但不要改掉这一课要练的能力。
             </p>
             <pre className="overflow-x-auto rounded-xl bg-ground p-4 text-sm leading-6 whitespace-pre-wrap">
               {lesson.aiPrompt}
             </pre>
-            <CopyButton text={lesson.aiPrompt} />
+            <div className="mt-4">
+              <CopyButton text={lesson.aiPrompt} />
+            </div>
           </section>
         </div>
 

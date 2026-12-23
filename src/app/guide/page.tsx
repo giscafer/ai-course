@@ -46,14 +46,14 @@ export default function GuidePage() {
       <section className="grid gap-4 md:grid-cols-2">
         {principles.map((item) => (
           <article key={item.title} className="paper p-5">
-            <h2 className="mt-0 text-lg">{item.title}</h2>
+            <h2 className="mt-0 mb-2 text-lg">{item.title}</h2>
             <p className="mb-0 leading-7 text-ink-soft">{item.body}</p>
           </article>
         ))}
       </section>
 
       <section className="paper mt-8 p-6">
-        <h2 className="mt-0">一节课的标准节奏</h2>
+        <h2 className="mt-0 mb-3">一节课的标准节奏</h2>
         <ol className="mb-0 grid gap-3 pl-5 leading-7">
           <li>用 3 分钟说清今天只完成哪一件事。</li>
           <li>让孩子先猜，把猜测记下来。</li>
@@ -64,7 +64,7 @@ export default function GuidePage() {
       </section>
 
       <section className="paper mt-4 p-6">
-        <h2 className="mt-0">家里的四条安全底线</h2>
+        <h2 className="mt-0 mb-3">家里的四条安全底线</h2>
         <ul className="mb-0 grid gap-3 leading-7 text-ink-soft md:grid-cols-2">
           {safetyRules.map((rule) => (
             <li key={rule} className="flex gap-2">
@@ -77,8 +77,8 @@ export default function GuidePage() {
 
       <section className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="paper p-5">
-          <h2 className="mt-0 text-lg">适合怎样开始</h2>
-          <p className="leading-7 text-ink-soft">
+          <h2 className="mt-0 mb-3 text-lg">适合怎样开始</h2>
+          <p className="mb-4 leading-7 text-ink-soft">
             一年级先做第 1–7 课的身体与动手任务，再从「科创小项目」里挑沉浮、植物观察来做；Scratch
             和 Python 可以晚一点。二年级按 24 课顺序走到 AI 单元，Python 三课如果吃力，可以等三年级再补。
             三年级以上可以压缩前面的入门，把时间放在 Python 和 AI。
@@ -88,8 +88,8 @@ export default function GuidePage() {
           </Link>
         </article>
         <article className="paper p-5">
-          <h2 className="mt-0 text-lg">怎样用 AI 定制</h2>
-          <p className="leading-7 text-ink-soft">
+          <h2 className="mt-0 mb-3 text-lg">怎样用 AI 定制</h2>
+          <p className="mb-4 leading-7 text-ink-soft">
             每课页底部都有提示词。也可以去定制工坊，填年级、兴趣和每周时间，生成 4 周安排，再交给 AI
             改写成更贴孩子的版本。
           </p>
