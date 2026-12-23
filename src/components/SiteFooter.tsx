@@ -1,5 +1,9 @@
 import Link from "next/link";
+import { GithubLogo, Globe, Scales, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { Brand } from "@/components/Logo";
+
+const externalLinkClass =
+  "grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink-soft transition-colors hover:border-accent hover:text-ink";
 
 const courseLinks = [
   { href: "/path", label: "课程路径" },
@@ -34,27 +38,31 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="页脚项目链接">
-          <p className="mt-1 mb-3 font-semibold text-ink">项目</p>
-          <ul className="m-0 grid list-none gap-2 p-0">
-            <li>
-              <a
-                href="https://github.com/giscafer/ai-course"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-ink"
-              >
-                GitHub 源码
-              </a>
-            </li>
+        <nav aria-label="相关信息">
+          <p className="mt-1 mb-3 font-semibold text-ink">相关信息</p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             <li>
               <a
                 href="https://www.giscafer.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-ink"
+                className={externalLinkClass}
+                aria-label="作者博客 giscafer.com"
+                title="博客 · giscafer.com"
               >
-                giscafer.com
+                <Globe size={20} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/giscafer/ai-course"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={externalLinkClass}
+                aria-label="GitHub 源码"
+                title="GitHub 源码"
+              >
+                <GithubLogo size={20} aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -62,12 +70,25 @@ export function SiteFooter() {
                 href="https://x.com/nicky_lao"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-ink"
+                className={externalLinkClass}
+                aria-label="作者 X：@nicky_lao"
+                title="作者 X：@nicky_lao"
               >
-                作者 X：@nicky_lao
+                <XLogo size={20} aria-hidden="true" />
               </a>
             </li>
-            <li>MIT 开源协议</li>
+            <li>
+              <a
+                href="https://github.com/giscafer/ai-course/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={externalLinkClass}
+                aria-label="MIT 开源协议"
+                title="MIT 开源协议"
+              >
+                <Scales size={20} aria-hidden="true" />
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
