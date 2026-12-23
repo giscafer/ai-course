@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { Brand } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const links = [
   { href: "/path", label: "课程路径" },
@@ -64,16 +65,19 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-paper md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "关闭菜单" : "打开菜单"}
-          onClick={() => setOpenPath(open ? null : pathname)}
-        >
-          {open ? <X size={20} /> : <List size={20} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "关闭菜单" : "打开菜单"}
+            onClick={() => setOpenPath(open ? null : pathname)}
+          >
+            {open ? <X size={20} /> : <List size={20} />}
+          </button>
+        </div>
       </div>
 
       {open ? (

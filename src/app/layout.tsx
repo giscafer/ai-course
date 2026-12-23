@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Noto_Sans_SC } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const noto = Noto_Sans_SC({
@@ -56,8 +57,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-CN" className={`${noto.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="zh-CN"
+      className={`${noto.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <a href="#main-content" className="skip-link">
           跳到主要内容
         </a>
