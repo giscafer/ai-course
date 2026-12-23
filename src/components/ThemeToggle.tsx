@@ -66,7 +66,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line bg-paper px-3 text-sm font-medium text-ink transition-colors hover:border-accent"
+      className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-ground-2 hover:text-ink"
       aria-label={`切换到${nextLabel}主题`}
       title={`切换到${nextLabel}主题`}
     >

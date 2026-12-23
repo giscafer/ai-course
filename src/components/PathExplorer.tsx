@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, MagnifyingGlass } from "@phosphor-icons/react";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useDoneSlugs } from "@/components/ProgressToggle";
 import type { Lesson, Track } from "@/data/types";
+import { lessonCover } from "@/lib/covers";
 
 type StatusFilter = "all" | "todo" | "done";
 
@@ -120,7 +122,7 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索课程标题或目标，例如：循环、电路、AI"
-            className="search-input min-h-12 w-full rounded-2xl border border-line bg-paper pr-4 pl-11 text-sm outline-none focus:border-accent"
+            className="search-input min-h-11 w-full rounded-lg border border-line bg-paper pr-4 pl-11 text-sm outline-none focus:border-ring"
           />
         </label>
 
@@ -207,10 +209,10 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
                     <li key={lesson.slug}>
                       <Link
                         href={`/lessons/${lesson.slug}`}
-                        className="paper paper-hover flex gap-4 p-4 no-underline"
+                        className="paper paper-hover flex items-center gap-4 p-4 no-underline"
                       >
                         <span
-                          className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-bold ${
+                          className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sm font-semibold ${
                             isDone ? "bg-accent-fill text-accent-ink" : "bg-ground-2 text-ink"
                           }`}
                         >
@@ -229,10 +231,20 @@ export function PathExplorer({ lessons, tracks }: { lessons: Lesson[]; tracks: T
                               <span className="badge badge-accent ml-auto">已上完</span>
                             ) : null}
                           </span>
-                          <span className="mt-1 block text-lg font-semibold">{lesson.title}</span>
+                          <span className="mt-1 block text-base font-semibold">{lesson.title}</span>
                           <span className="mt-1 block text-sm leading-6 text-ink-soft">
                             {lesson.oneLiner}
                           </span>
+                        </span>
+                        <span className="hidden shrink-0 overflow-hidden rounded-lg border border-line sm:block">
+                          <Image
+                            src={lessonCover(lesson.slug)}
+                            alt=""
+                            width={1200}
+                            height={750}
+                            className="h-16 w-24 object-cover"
+                            sizes="96px"
+                          />
                         </span>
                       </Link>
                     </li>

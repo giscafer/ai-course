@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -14,6 +15,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { ProgressToggle } from "@/components/ProgressToggle";
 import { getAdjacentLessons, getLesson, lessons } from "@/data/lessons";
 import { getTrack } from "@/data/tracks";
+import { lessonCover } from "@/lib/covers";
 
 export function generateStaticParams() {
   return lessons.map((lesson) => ({ slug: lesson.slug }));
@@ -75,19 +77,37 @@ export default async function LessonPage({
         <span aria-current="page">第 {lesson.number} 课</span>
       </nav>
 
-      <p className="kicker">
-        第 {lesson.number} 课 · {track?.title}
-      </p>
-      <h1 className="mt-0 mb-3 text-3xl md:text-4xl">{lesson.title}</h1>
-      <p className="mt-0 mb-6 max-w-2xl text-lg leading-8 text-ink-soft">{lesson.oneLiner}</p>
-
-      <div className="mb-8 flex flex-wrap gap-2 text-sm">
-        <span className="badge badge-accent">{lesson.ages}</span>
-        <span className="badge">{lesson.minutes} 分钟</span>
-        <span className="badge">带走：{lesson.takeaway}</span>
+      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <p className="kicker">
+            第 {lesson.number} 课 · {track?.title}
+          </p>
+          <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
+            {lesson.title}
+          </h1>
+          <p className="mt-0 mb-6 max-w-2xl text-lg leading-8 text-ink-soft">
+            {lesson.oneLiner}
+          </p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <span className="badge badge-accent">{lesson.ages}</span>
+            <span className="badge">{lesson.minutes} 分钟</span>
+            <span className="badge">带走：{lesson.takeaway}</span>
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-xl border border-line bg-ground-2">
+          <Image
+            src={lessonCover(lesson.slug)}
+            alt={`${lesson.title}示意图`}
+            width={1200}
+            height={750}
+            className="aspect-[16/10] w-full object-cover"
+            sizes="(min-width: 1024px) 520px, 92vw"
+            priority
+          />
+        </div>
       </div>
 
-      <section className="paper mb-4 flex gap-3 border-l-4 border-l-accent p-5">
+      <section className="paper mt-8 mb-4 flex gap-3 border-l-4 border-l-accent p-5">
         <Target size={24} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
         <div>
           <h2 className="mt-0 mb-1 text-base font-semibold">本课目标</h2>

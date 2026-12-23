@@ -3,7 +3,7 @@ import { GithubLogo, Globe, Scales, XLogo } from "@phosphor-icons/react/dist/ssr
 import { Brand } from "@/components/Logo";
 
 const externalLinkClass =
-  "grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink-soft transition-colors hover:border-accent hover:text-ink";
+  "grid h-11 w-11 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-ground-2 hover:text-ink";
 
 const courseLinks = [
   { href: "/path", label: "课程路径" },

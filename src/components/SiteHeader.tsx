@@ -69,7 +69,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-ground-2 hover:text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "关闭菜单" : "打开菜单"}

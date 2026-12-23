@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonDoneMark } from "@/components/ProgressToggle";
 import { getLessonsByTrack } from "@/data/lessons";
 import { getTrack, tracks } from "@/data/tracks";
+import { lessonCover } from "@/lib/covers";
 
 export function generateStaticParams() {
   return tracks.map((track) => ({ id: track.id }));
@@ -61,12 +63,12 @@ export default async function TrackPage({
           <li key={lesson.slug}>
             <Link
               href={`/lessons/${lesson.slug}`}
-              className="paper paper-hover flex gap-4 p-5 no-underline"
+              className="paper paper-hover flex items-center gap-4 p-5 no-underline"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ground-2 text-sm font-bold">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ground-2 text-sm font-semibold">
                 {lesson.number}
               </span>
-              <span className="min-w-0">
+              <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
                   <span>第 {lesson.number} 课</span>
                   <span aria-hidden="true">·</span>
@@ -75,11 +77,21 @@ export default async function TrackPage({
                   <span>{lesson.minutes} 分钟</span>
                   <LessonDoneMark slug={lesson.slug} />
                 </span>
-                <span className="mt-1 block text-xl font-semibold">{lesson.title}</span>
+                <span className="mt-1 block text-lg font-semibold">{lesson.title}</span>
                 <span className="mt-1 block leading-7 text-ink-soft">{lesson.oneLiner}</span>
                 <span className="mt-2 block text-sm leading-6 text-ink-soft">
                   目标：{lesson.objective}
                 </span>
+              </span>
+              <span className="hidden shrink-0 overflow-hidden rounded-lg border border-line sm:block">
+                <Image
+                  src={lessonCover(lesson.slug)}
+                  alt=""
+                  width={1200}
+                  height={750}
+                  className="h-20 w-32 object-cover"
+                  sizes="128px"
+                />
               </span>
             </Link>
           </li>

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "给程序员家长的开源家庭科创教案，24 节课从动手结构到 AI 启蒙。",
     start_url: "/",
     display: "standalone",
-    background_color: "#f2f2f7",
-    theme_color: "#0071ec",
+    background_color: "#fafafa",
+    theme_color: "#18181b",
     lang: "zh-CN",
     icons: [
       {
