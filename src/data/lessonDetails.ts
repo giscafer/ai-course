@@ -467,7 +467,7 @@ export const lessonDetails: Record<string, LessonDetail> = {
     ],
   },
   "ai-what": {
-    concepts: ["AI 是一类会从例子里找规律的程序", "普通机器按固定规则做事", "AI 根据输入线索做判断或生成，结果可能出错"],
+    concepts: ["AI 是人工智能的简称", "AI 从例子里找规律，普通机器按固定规则做事", "AI 根据线索做判断或生成，结果可能出错"],
     misconceptions: ["带屏幕或会动的东西就是 AI——还要看它能不能根据新线索做判断", "AI 像人一样理解世界——它更多是在找规律和猜答案", "AI 永远正确——例子、光线和提问方式都会影响结果"],
     questions: [
       "它拿到了什么线索？",
@@ -499,7 +499,7 @@ export const lessonDetails: Record<string, LessonDetail> = {
       younger: "只完成一次提问和一次核对，用图卡区分「能帮 / 不能替」。",
       older: "同一个问题问两个助手，记录相同和不同，标出需要来源的地方。",
     },
-    realWorld: "写邮件、查资料、做计划、改作文草稿都会用到对话助手，但重要事实仍要查证。",
+    realWorld: "豆包、DeepSeek、Kimi、文心一言、通义等都属于 AI 对话应用；写邮件、查资料、做计划、改作文草稿都会用到，但重要事实仍要查证。",
     references: [
       { sourceId: "moe-ai-2025", note: "中小学阶段生成式 AI 的使用边界" },
       { sourceId: "commonsense-ai", note: "生成式 AI 的负责任使用" },
@@ -519,7 +519,7 @@ export const lessonDetails: Record<string, LessonDetail> = {
       younger: "只记「听—懂—做—说」四步，用角色扮演完成一句指令。",
       older: "画出五步流程图，设计一个故意失败的实验并记录失败环节。",
     },
-    realWorld: "手机语音输入、客服电话、车载导航和智能家居都用到语音识别与语音合成，也带来录音隐私和人工复核问题。",
+    realWorld: "小度、小爱同学、Siri 这类语音助手都走类似流程；手机语音输入、客服电话、车载导航和智能家居也用到语音识别与语音合成，同时带来录音隐私和人工复核问题。",
     references: [
       { sourceId: "ai4k12", note: "自然交互的大概念" },
       { sourceId: "moe-ai-2025", note: "人工智能通识教育与使用规范" },

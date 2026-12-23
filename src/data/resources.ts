@@ -46,7 +46,7 @@ export const softwareTools: SoftwareTool[] = [
     summary:
       "图形化编程主工具：用积木拼出顺序、循环和条件，做角色动画和小游戏。在线版打开就能用；离线版适合想断网练习或网络不稳的家庭。",
     environment: "Windows、macOS、Chromebook；网页版支持常见浏览器",
-    courses: "第 12–17 课；第 31–32 课可选",
+    courses: "第 12–17 课；第 34–35 课可选",
     links: [
       { label: "打开 Scratch 在线版", href: "https://scratch.mit.edu/" },
       { label: "下载离线编辑器", href: "https://scratch.mit.edu/download" },
@@ -69,9 +69,9 @@ export const softwareTools: SoftwareTool[] = [
     name: "Python 3",
     kind: "下载安装",
     summary:
-      "真正的文字编程。官方安装包自带 IDLE，第 30–34 课只需要它；不用先装代码编辑器，也不用买课程。",
+      "真正的文字编程。官方安装包自带 IDLE，第 33–37 课只需要它；不用先装代码编辑器，也不用买课程。",
     environment: "Windows、macOS、Linux",
-    courses: "第 30–34 课",
+    courses: "第 33–37 课",
     links: [{ label: "下载 Python 3", href: "https://www.python.org/downloads/" }],
     note: "Windows 安装时勾选「Add python.exe to PATH」；装完由家长在终端确认 python3 --version（Windows 可试 python --version）。",
   },
@@ -80,9 +80,9 @@ export const softwareTools: SoftwareTool[] = [
     name: "Teachable Machine",
     kind: "网页工具",
     summary:
-      "在浏览器里采集图像样本、训练二分类模型，再拿实物测试。第 25 课用它看见“例子怎样影响结果”，第 29 课做公平性实验。",
+      "在浏览器里采集图像样本、训练二分类模型，再拿实物测试。第 28 课用它看见“例子怎样影响结果”，第 32 课做公平性实验。",
     environment: "电脑或平板浏览器 + 摄像头；无需安装",
-    courses: "第 25、29 课",
+    courses: "第 28、32 课",
     links: [{ label: "打开 Teachable Machine", href: "https://teachablemachine.withgoogle.com/" }],
     note: "只拍物品，不拍孩子和家人的脸；摄像头权限由家长开启，用完关闭页面。",
   },
@@ -93,7 +93,7 @@ export const softwareTools: SoftwareTool[] = [
     summary:
       "课程没有指定品牌。用家长已有账号的合规 AI 助手即可：改提示词、扩写故事、核对答案。下面任选一个，不必都装。",
     environment: "浏览器或手机 App；使用家长账号",
-    courses: "第 26–28 课；各课 AI 提示词",
+    courses: "第 25、29–31 课；各课 AI 提示词",
     links: [
       { label: "DeepSeek 官网", href: "https://www.deepseek.com/" },
       { label: "豆包官网", href: "https://www.doubao.com/" },
@@ -108,7 +108,7 @@ export const softwareTools: SoftwareTool[] = [
     summary:
       "Scratch 网页版、Teachable Machine 和 AI 网页版都在浏览器里运行。Safari 或 Edge 等系统浏览器保持更新即可；如果摄像头或声音打不开，先检查浏览器权限。",
     environment: "Windows、macOS、Android、iOS",
-    courses: "第 12–17、24–29 课",
+    courses: "第 12–17、24–32 课",
     links: [
       { label: "下载 Edge", href: "https://www.microsoft.com/edge/download" },
       { label: "下载 Chrome", href: "https://www.google.com/chrome/" },
