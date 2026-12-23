@@ -11,10 +11,12 @@
 
 ## 内容约定
 
-- 课程数据在 `src/data/lessons.ts`、`src/data/tracks.ts`
+- 课程正文在 `src/data/lessons.ts`、`src/data/tracks.ts`；家长提问、误区、分层和课程参考在 `src/data/lessonDetails.ts`、`src/data/sources.ts`
 - 新增课必须包含：本课目标（objective）、安全提醒（safety）、材料、步骤、卡住提示、AI 提示词、完成标准（doneWhen）、拓展挑战（extend）、下一课提示（nextHint）
+- 新增课必须在 `lessonDetails.ts` 补：关键概念、常见误区、家长提问、低/高年级调整、生活连接，以及 2 条以上 `sources.ts` 中的课程参考
 - `lessons` 按 `number` 顺序排列；调整顺序时同步更新相邻课程的 `nextHint`
 - 面向家长上课，语气具体，不写空泛鼓励
+- 每课配图放 `public/images/lessons/{slug}.webp`
 - 实验只使用低压电池和家庭安全材料
 - AI 课必须提醒家长陪同，不收集孩子隐私
 

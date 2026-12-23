@@ -64,7 +64,7 @@ const jsonLd = {
   "@type": "WebSite",
   name: "家庭科创课",
   url: "https://ai-course.giscafer.com",
-  description: "给程序员家长的开源家庭科创教案，24 节课从动手结构到 AI 启蒙，可按孩子兴趣定制。",
+  description: `给程序员家长的开源家庭科创教案，${lessons.length} 节课从动手结构到 AI 启蒙和展示表达，可按孩子兴趣定制。`,
   inLanguage: "zh-CN",
 };
 
@@ -86,7 +86,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-0 mb-6 max-w-xl text-base leading-7 text-ink-soft">
             给程序员家长的 {lessons.length} 课路径，分 {tracks.length} 个递进阶段：先动手做结构，再学编程，接着做科学小项目，最后认识
-            AI。每课 30–50 分钟，材料以家里常见物品为主，还能用 AI 按孩子兴趣改主题。
+            AI。每课 30–55 分钟，材料以家里常见物品为主，还配有家长提问、常见误区、按年龄调整和国内外课程参考。
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href={`/lessons/${first.slug}`} className="btn btn-primary">
@@ -218,6 +218,23 @@ export default function HomePage() {
             );
           })}
         </ol>
+      </section>
+
+      <section className="wrap py-6">
+        <div className="paper flex flex-wrap items-center justify-between gap-5 p-6">
+          <div className="max-w-2xl">
+            <p className="kicker">课程不是凭空编的</p>
+            <h2 className="mt-0 mb-2 text-2xl font-semibold tracking-tight">每课都有出处，也都可以改成你家的版本</h2>
+            <p className="m-0 leading-7 text-ink-soft">
+              对齐教育部 2022 年课程标准和 2025 年 AI 指南，借鉴 Code.org、Scratch 创意编程、CS Unplugged、NGSS、
+              Science Buddies、AI4K12 和 UNESCO 等资源的活动结构与评价方式。只借思路，不照搬品牌套件。
+            </p>
+          </div>
+          <Link href="/references" className="btn btn-ghost">
+            看全部课程参考
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
       </section>
 
       <section className="wrap grid gap-10 py-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">

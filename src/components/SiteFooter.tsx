@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GithubLogo, Globe, Scales, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { Brand } from "@/components/Logo";
+import { lessons } from "@/data/lessons";
 
 const externalLinkClass =
   "grid h-11 w-11 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-ground-2 hover:text-ink";
@@ -10,6 +11,8 @@ const courseLinks = [
   { href: "/guide", label: "家长指南" },
   { href: "/customize", label: "定制工坊" },
   { href: "/materials", label: "材料清单" },
+  { href: "/resources", label: "资源与下载" },
+  { href: "/references", label: "课程参考" },
 ];
 
 export function SiteFooter() {
@@ -21,7 +24,7 @@ export function SiteFooter() {
             <Brand />
           </Link>
           <p className="mt-4 mb-0 max-w-sm leading-7">
-            给程序员家长的开源家庭科创教案。24 节课从动手结构到 AI 启蒙，每课都能用 AI 按孩子兴趣改。
+            给程序员家长的开源家庭科创教案。{lessons.length} 节课从动手结构到 AI 启蒙和展示表达，每课都能用 AI 按孩子兴趣改。
           </p>
         </div>
 

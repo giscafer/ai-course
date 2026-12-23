@@ -6,7 +6,7 @@ import { tracks } from "@/data/tracks";
 export const metadata: Metadata = {
   title: "课程路径",
   description:
-    "家庭科创课 24 节完整路径。按阶段查看课程、搜索主题、筛选未完成课程，并在本机记录学习进度。",
+    "家庭科创课 37 节完整路径。按阶段查看课程、搜索主题、筛选未完成课程，并在本机记录学习进度。",
   alternates: { canonical: "/path" },
 };
 

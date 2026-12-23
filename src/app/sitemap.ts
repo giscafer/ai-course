@@ -11,6 +11,8 @@ const staticRoutes: { path: string; priority: number; changeFrequency: "weekly" 
   { path: "/guide", priority: 0.7, changeFrequency: "monthly" },
   { path: "/customize", priority: 0.7, changeFrequency: "monthly" },
   { path: "/materials", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/references", priority: 0.7, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

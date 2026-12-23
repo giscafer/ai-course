@@ -15,6 +15,23 @@ export type LessonStep = {
   detail: string;
 };
 
+export type Reference = {
+  sourceId: string;
+  note: string;
+};
+
+export type LessonDetail = {
+  concepts: string[];
+  misconceptions: string[];
+  questions: string[];
+  differentiation: {
+    younger: string;
+    older: string;
+  };
+  realWorld: string;
+  references: Reference[];
+};
+
 export type Lesson = {
   slug: string;
   number: number;

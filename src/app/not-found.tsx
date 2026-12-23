@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="kicker mt-6">404</p>
         <h1 className="mt-0 mb-3 text-3xl">这页找不到</h1>
         <p className="mt-0 mb-6 leading-7 text-ink-soft">
-          可能链接写错了，或者这一课已经调整了位置。回到课程路径看看全部 24 课。
+          可能链接写错了，或者这一课已经调整了位置。回到课程路径看看全部课程。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/path" className="btn btn-primary">

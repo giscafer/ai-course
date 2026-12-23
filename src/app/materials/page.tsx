@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/materials" },
 };
 
-const groups = [
+const groups: { title: string; items: string[]; href?: string; linkLabel?: string }[] = [
   {
     title: "一开始就准备",
     items: ["记录本和铅笔", "托盘或鞋盒", "A4 纸和硬纸板", "胶带、剪刀、尺", "纸杯、瓶盖、橡皮筋"],
@@ -24,6 +24,8 @@ const groups = [
   {
     title: "屏幕工具",
     items: ["Scratch 或 ScratchJr", "Python 3", "Teachable Machine", "家长自己的 AI 对话工具"],
+    href: "/resources#software",
+    linkLabel: "查看官方下载链接",
   },
 ];
 
@@ -47,6 +49,13 @@ export default function MaterialsPage() {
                 </li>
               ))}
             </ul>
+            {group.href ? (
+              <p className="mt-3 mb-0 text-sm">
+                <Link href={group.href} className="text-accent hover:underline">
+                  {group.linkLabel}
+                </Link>
+              </p>
+            ) : null}
           </section>
         ))}
       </div>

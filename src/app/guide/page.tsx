@@ -55,7 +55,7 @@ export default function GuidePage() {
       <section className="paper mt-8 p-6">
         <h2 className="mt-0 mb-3">一节课的标准节奏</h2>
         <ol className="mb-0 grid gap-3 pl-5 leading-7">
-          <li>用 3 分钟说清今天只完成哪一件事。</li>
+          <li>用 3 分钟说清今天只完成哪一件事，并先做一次安全约定。</li>
           <li>让孩子先猜，把猜测记下来。</li>
           <li>动手或上机，家长只在安全问题上叫停。</li>
           <li>卡住时问：「你已经试过什么？还没试过什么？」</li>
@@ -79,9 +79,10 @@ export default function GuidePage() {
         <article className="paper p-5">
           <h2 className="mt-0 mb-3 text-lg">适合怎样开始</h2>
           <p className="mb-4 leading-7 text-ink-soft">
-            一年级先做第 1–7 课的身体与动手任务，再从「科创小项目」里挑沉浮、植物观察来做；Scratch
-            和 Python 可以晚一点。二年级按 24 课顺序走到 AI 单元，Python 三课如果吃力，可以等三年级再补。
-            三年级以上可以压缩前面的入门，把时间放在 Python 和 AI。
+            一年级先做第 1–8 课的安全、观察和动手任务，再从「科创小项目」里挑沉浮、植物观察来做；Scratch
+            和 Python 可以晚一点。二年级按顺序走到 AI 单元，Python 五课如果吃力，可以等三年级再补。
+            三年级以上可以压缩前面的入门，把时间放在 Python、AI 和展示表达。每课右上角都有参考来源，
+            家长可以按孩子的年龄挑低年级或高年级版本。
           </p>
           <Link href="/path" className="btn btn-primary">
             打开课程路径

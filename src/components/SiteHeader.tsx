@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const links = [
   { href: "/path", label: "课程路径" },
   { href: "/guide", label: "家长指南" },
+  { href: "/resources", label: "资源" },
   { href: "/customize", label: "定制工坊" },
   { href: "/materials", label: "材料" },
 ];

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Noto_Sans_SC } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { lessons } from "@/data/lessons";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -27,14 +28,14 @@ export const metadata: Metadata = {
     template: "%s · 家庭科创课",
   },
   description:
-    "给程序员家长的开源家庭科创教案。24 节可上课的课从动手结构、编程、科学项目到 AI 启蒙，可按孩子兴趣定制，材料以家里常见物品为主。",
+    `给程序员家长的开源家庭科创教案。${lessons.length} 节可上课的课从动手结构、编程、科学项目到 AI 启蒙和展示表达，可按孩子兴趣定制，材料以家里常见物品为主，每课标明国内外课程参考。`,
   keywords: ["家庭科创课", "科创教案", "少儿编程", "STEM 教育", "家庭实验", "AI 启蒙", "开源教案"],
   authors: [{ name: "giscafer", url: "https://www.giscafer.com/" }],
   creator: "giscafer",
   robots: { index: true, follow: true },
   openGraph: {
     title: "家庭科创课",
-    description: "在家把科创课教起来。24 节开源教案，可用 AI 按孩子兴趣定制。",
+    description: `在家把科创课教起来。${lessons.length} 节开源教案，可用 AI 按孩子兴趣定制，每课标明国内外课程参考。`,
     url: siteUrl,
     siteName: "家庭科创课",
     locale: "zh_CN",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "家庭科创课",
-    description: "在家把科创课教起来。24 节开源教案，可用 AI 按孩子兴趣定制。",
+    description: `在家把科创课教起来。${lessons.length} 节开源教案，可用 AI 按孩子兴趣定制，每课标明国内外课程参考。`,
   },
 };
 

@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  ChatCircleDots,
   CheckCircle,
   Lightbulb,
   ShieldCheck,
@@ -14,6 +17,8 @@ import {
 import { CopyButton } from "@/components/CopyButton";
 import { ProgressToggle } from "@/components/ProgressToggle";
 import { getAdjacentLessons, getLesson, lessons } from "@/data/lessons";
+import { getLessonDetail } from "@/data/lessonDetails";
+import { getSource } from "@/data/sources";
 import { getTrack } from "@/data/tracks";
 import { lessonCover } from "@/lib/covers";
 
@@ -53,6 +58,7 @@ export default async function LessonPage({
   if (!lesson) notFound();
 
   const track = getTrack(lesson.track);
+  const detail = getLessonDetail(lesson.slug);
   const { prev, next } = getAdjacentLessons(lesson.slug);
 
   return (
@@ -112,6 +118,16 @@ export default async function LessonPage({
         <div>
           <h2 className="mt-0 mb-1 text-base font-semibold">本课目标</h2>
           <p className="m-0 leading-7 text-ink-soft">{lesson.objective}</p>
+          {detail ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-ink-soft">本课概念</span>
+              {detail.concepts.map((concept) => (
+                <span key={concept} className="badge">
+                  {concept}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -142,6 +158,54 @@ export default async function LessonPage({
               ))}
             </ol>
           </section>
+
+          {detail ? (
+            <section className="paper p-6">
+              <h2 className="card-title">
+                <ChatCircleDots size={21} className="text-accent" aria-hidden="true" />
+                家长可以这样问
+              </h2>
+              <ul className="m-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
+                {detail.questions.map((question) => (
+                  <li key={question} className="flex gap-2">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
+                    {question}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 border-t border-line pt-4">
+                <h3 className="m-0 mb-2 text-sm font-semibold">可能出现的误区</h3>
+                <ul className="m-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
+                  {detail.misconceptions.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : null}
+
+          {detail ? (
+            <section className="paper p-6">
+              <h2 className="card-title">
+                <BookOpen size={21} className="text-accent" aria-hidden="true" />
+                按孩子调整
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-ground p-4">
+                  <p className="m-0 mb-1 text-sm font-semibold">低年级这样上</p>
+                  <p className="m-0 leading-7 text-ink-soft">{detail.differentiation.younger}</p>
+                </div>
+                <div className="rounded-xl bg-ground p-4">
+                  <p className="m-0 mb-1 text-sm font-semibold">高年级加一点</p>
+                  <p className="m-0 leading-7 text-ink-soft">{detail.differentiation.older}</p>
+                </div>
+              </div>
+              <p className="mt-4 mb-0 rounded-xl border border-line p-4 leading-7 text-ink-soft">
+                <span className="font-semibold text-ink">生活里的连接：</span>
+                {detail.realWorld}
+              </p>
+            </section>
+          ) : null}
 
           <section className="paper p-6">
             <h2 className="card-title">
@@ -224,6 +288,42 @@ export default async function LessonPage({
               ))}
             </ul>
           </section>
+
+          {detail ? (
+            <section className="paper p-5">
+              <h2 className="card-title">
+                <BookOpen size={21} className="text-accent" aria-hidden="true" />
+                本课参考
+              </h2>
+              <ul className="m-0 grid list-none gap-4 p-0">
+                {detail.references.map((reference) => {
+                  const source = getSource(reference.sourceId);
+                  if (!source) return null;
+                  return (
+                    <li key={reference.sourceId} className="border-b border-line pb-4 last:border-0 last:pb-0">
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1 text-sm font-semibold leading-6 text-ink hover:text-accent"
+                      >
+                        {source.title}
+                        <ArrowUpRight size={14} className="mt-1 shrink-0" aria-hidden="true" />
+                      </a>
+                      <p className="mt-0 mb-1 text-xs text-ink-soft">
+                        {source.region} · {source.publisher}
+                      </p>
+                      <p className="m-0 text-sm leading-6 text-ink-soft">{reference.note}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Link href="/references" className="mt-4 inline-flex items-center gap-1 text-sm text-accent hover:underline">
+                查看全部课程参考
+                <ArrowRight size={14} />
+              </Link>
+            </section>
+          ) : null}
         </aside>
       </div>
 

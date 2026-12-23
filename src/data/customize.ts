@@ -10,11 +10,11 @@ export const interests: { id: InterestId; label: string; theme: string }[] = [
 ];
 
 const interestBoost: Record<InterestId, string[]> = {
-  animals: ["plant-log", "home-invent", "teachable", "ai-story"],
-  cars: ["rubber-car", "cardboard-arm", "conditions", "turtle"],
-  space: ["paper-bridge", "body-code", "ai-guess", "explain-3min"],
-  drawing: ["scratch-square", "loops", "ai-story", "blocks-to-text"],
-  games: ["body-code", "catch-game", "variables", "home-fair"],
+  animals: ["plant-log", "home-invent", "teachable", "ai-story", "sound-travel"],
+  cars: ["rubber-car", "cardboard-arm", "conditions", "turtle", "catapult", "pulley-lever"],
+  space: ["paper-bridge", "body-code", "ai-guess", "explain-3min", "shadow-sundial"],
+  drawing: ["scratch-square", "loops", "ai-story", "blocks-to-text", "functions"],
+  games: ["body-code", "catch-game", "variables", "home-fair", "debug-detective", "guess-number"],
 };
 
 export function buildPlan(input: CustomizeInput) {
