@@ -57,6 +57,16 @@ export function SiteFooter() {
                 giscafer.com
               </a>
             </li>
+            <li>
+              <a
+                href="https://x.com/nicky_lao"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-ink"
+              >
+                作者 X：@nicky_lao
+              </a>
+            </li>
             <li>MIT 开源协议</li>
           </ul>
         </nav>
