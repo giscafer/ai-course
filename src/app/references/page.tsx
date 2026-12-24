@@ -119,7 +119,7 @@ export default function ReferencesPage() {
       <section className="paper mt-10 border-l-4 border-l-accent p-5">
         <h2 className="mt-0 mb-2 text-lg">这些资料怎么用</h2>
         <p className="mb-0 leading-7 text-ink-soft">
-          家长不必全部读完。备某一课时，点开课页右侧的「本课参考」看 2 到 4 条即可；想给孩子换主题时，先看该课要练的能力，再用本站的
+          家长不必全部读完。备某一课时，点开课页底部的「本课参考」看 2 到 4 条即可；想给孩子换主题时，先看该课要练的能力，再用本站的
           <Link href="/customize" className="mx-1 text-accent hover:underline">
             定制工坊
           </Link>
