@@ -45,7 +45,7 @@ function writeDone(next: string[]) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function ProgressToggle({ slug }: { slug: string }) {
+export function ProgressToggle({ slug, className = "" }: { slug: string; className?: string }) {
   const done = useDoneList().includes(slug);
 
   function toggle() {
@@ -57,7 +57,7 @@ export function ProgressToggle({ slug }: { slug: string }) {
   }
 
   return (
-    <button type="button" className={`btn ${done ? "btn-ghost" : "btn-primary"}`} onClick={toggle}>
+    <button type="button" className={`btn ${done ? "btn-ghost" : "btn-primary"} ${className}`} onClick={toggle}>
       {done ? <CheckCircle size={20} weight="fill" /> : <Circle size={20} />}
       {done ? "这课已上完" : "标记为已上完"}
     </button>

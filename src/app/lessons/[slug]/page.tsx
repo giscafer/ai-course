@@ -9,7 +9,10 @@ import {
   BookOpen,
   ChatCircleDots,
   CheckCircle,
+  ClipboardText,
   Lightbulb,
+  ListChecks,
+  Package,
   ShieldCheck,
   Target,
   Warning,
@@ -48,6 +51,15 @@ export async function generateMetadata({
   };
 }
 
+const tocItems = [
+  { href: "#steps", label: "上课流程" },
+  { href: "#stuck", label: "卡住了" },
+  { href: "#questions", label: "家长提问" },
+  { href: "#adjust", label: "按孩子调整" },
+  { href: "#ai-prompt", label: "AI 提示词" },
+  { href: "#references", label: "课程参考" },
+];
+
 export default async function LessonPage({
   params,
 }: {
@@ -60,10 +72,16 @@ export default async function LessonPage({
   const track = getTrack(lesson.track);
   const detail = getLessonDetail(lesson.slug);
   const { prev, next } = getAdjacentLessons(lesson.slug);
+  const visibleToc = tocItems.filter(
+    (item) =>
+      item.href !== "#questions" && item.href !== "#adjust" && item.href !== "#references"
+        ? true
+        : Boolean(detail),
+  );
 
   return (
-    <main id="main-content" className="wrap py-10">
-      <nav aria-label="面包屑" className="no-print mb-5 text-sm text-ink-soft">
+    <main id="main-content" className="wrap py-6 sm:py-10">
+      <nav aria-label="面包屑" className="no-print mb-4 text-sm text-ink-soft sm:mb-5">
         <Link href="/path" className="hover:text-ink">
           课程路径
         </Link>
@@ -83,7 +101,7 @@ export default async function LessonPage({
         <span aria-current="page">第 {lesson.number} 课</span>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8">
         <div>
           <p className="kicker">
             第 {lesson.number} 课 · {track?.title}
@@ -91,7 +109,7 @@ export default async function LessonPage({
           <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
             {lesson.title}
           </h1>
-          <p className="mt-0 mb-6 max-w-2xl text-lg leading-8 text-ink-soft">
+          <p className="mt-0 mb-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
             {lesson.oneLiner}
           </p>
           <div className="flex flex-wrap gap-2 text-sm">
@@ -106,16 +124,16 @@ export default async function LessonPage({
             alt={`${lesson.title}示意图`}
             width={1200}
             height={750}
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-[16/8] w-full object-cover sm:aspect-[16/10]"
             sizes="(min-width: 1024px) 520px, 92vw"
             priority
           />
         </div>
       </div>
 
-      <section className="paper mt-8 mb-4 flex gap-3 border-l-4 border-l-accent p-5">
+      <section className="paper mt-6 mb-4 flex gap-3 border-l-4 border-l-accent p-4 sm:mt-8 sm:p-5">
         <Target size={24} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-        <div>
+        <div className="min-w-0">
           <h2 className="mt-0 mb-1 text-base font-semibold">本课目标</h2>
           <p className="m-0 leading-7 text-ink-soft">{lesson.objective}</p>
           {detail ? (
@@ -131,9 +149,85 @@ export default async function LessonPage({
         </div>
       </section>
 
+      <section
+        id="prep"
+        aria-labelledby="prep-title"
+        className="paper mb-4 p-4 sm:p-5"
+      >
+        <h2 id="prep-title" className="card-title">
+          <ClipboardText size={21} className="text-accent" aria-hidden="true" />
+          课前准备
+        </h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          <div>
+            <h3 className="mt-0 mb-2 flex items-center gap-1.5 text-sm font-semibold">
+              <Package size={17} className="text-accent" aria-hidden="true" />
+              材料
+            </h3>
+            <ul className="m-0 grid list-none gap-1.5 p-0 text-ink-soft">
+              {lesson.materials.map((item) => (
+                <li key={item} className="flex gap-2 leading-7">
+                  <span
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mt-0 mb-2 flex items-center gap-1.5 text-sm font-semibold">
+              <ListChecks size={17} className="text-accent" aria-hidden="true" />
+              家长先做
+            </h3>
+            <ul className="m-0 grid list-none gap-1.5 p-0 text-ink-soft">
+              {lesson.parentPrep.map((item) => (
+                <li key={item} className="flex gap-2 leading-7">
+                  <span
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-pop/20 bg-pop/5 p-4">
+            <h3 className="mt-0 mb-2 flex items-center gap-1.5 text-sm font-semibold">
+              <ShieldCheck size={17} className="text-pop" aria-hidden="true" />
+              安全提醒
+            </h3>
+            <ul className="m-0 grid list-none gap-1.5 p-0 text-ink-soft">
+              {lesson.safety.map((item) => (
+                <li key={item} className="leading-7">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <nav
+        aria-label="本页目录"
+        className="no-print scrollbar-none -mx-4 mb-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-0 sm:px-0"
+      >
+        <span className="shrink-0 pr-1 text-xs font-semibold text-ink-soft">本页</span>
+        {visibleToc.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="inline-flex shrink-0 items-center rounded-full border border-line bg-paper px-3 py-1.5 text-ink-soft no-underline transition-colors hover:border-accent/40 hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
       <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="grid content-start gap-4">
-          <section className="paper p-6">
+          <section id="steps" className="paper p-4 sm:p-6">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="m-0 text-xl">上课流程</h2>
               <span className="text-sm text-ink-soft">共 {lesson.minutes} 分钟</span>
@@ -157,10 +251,31 @@ export default async function LessonPage({
                 </li>
               ))}
             </ol>
+            <div className="mt-5 flex gap-2 rounded-xl border border-accent-fill/25 bg-accent-fill/5 p-4">
+              <CheckCircle size={21} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+              <p className="m-0 leading-7">
+                <span className="font-semibold">怎样算上完：</span>
+                {lesson.doneWhen}
+              </p>
+            </div>
+          </section>
+
+          <section id="stuck" className="paper p-4 sm:p-6">
+            <h2 className="card-title">
+              <Warning size={21} className="text-pop" aria-hidden="true" />
+              卡住了怎么办
+            </h2>
+            <ul className="m-0 grid list-none gap-3 p-0">
+              {lesson.stuck.map((item) => (
+                <li key={item} className="rounded-xl bg-ground p-3 leading-7 text-ink-soft">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </section>
 
           {detail ? (
-            <section className="paper p-6">
+            <section id="questions" className="paper p-4 sm:p-6">
               <h2 className="card-title">
                 <ChatCircleDots size={21} className="text-accent" aria-hidden="true" />
                 家长可以这样问
@@ -168,7 +283,10 @@ export default async function LessonPage({
               <ul className="m-0 grid list-none gap-2 p-0 leading-7 text-ink-soft">
                 {detail.questions.map((question) => (
                   <li key={question} className="flex gap-2">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
+                    <span
+                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
+                      aria-hidden="true"
+                    />
                     {question}
                   </li>
                 ))}
@@ -185,7 +303,7 @@ export default async function LessonPage({
           ) : null}
 
           {detail ? (
-            <section className="paper p-6">
+            <section id="adjust" className="paper p-4 sm:p-6">
               <h2 className="card-title">
                 <BookOpen size={21} className="text-accent" aria-hidden="true" />
                 按孩子调整
@@ -207,28 +325,7 @@ export default async function LessonPage({
             </section>
           ) : null}
 
-          <section className="paper p-6">
-            <h2 className="card-title">
-              <Warning size={21} className="text-pop" aria-hidden="true" />
-              卡住了怎么办
-            </h2>
-            <ul className="m-0 grid list-none gap-3 p-0">
-              {lesson.stuck.map((item) => (
-                <li key={item} className="rounded-xl bg-ground p-3 leading-7 text-ink-soft">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 flex gap-2 rounded-xl border border-accent-fill/25 bg-accent-fill/5 p-4">
-              <CheckCircle size={21} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              <p className="m-0 leading-7">
-                <span className="font-semibold">怎样算上完：</span>
-                {lesson.doneWhen}
-              </p>
-            </div>
-          </section>
-
-          <section className="paper p-6">
+          <section className="paper p-4 sm:p-6">
             <h2 className="card-title">
               <Lightbulb size={21} className="text-accent" aria-hidden="true" />
               学有余力再挑战
@@ -236,61 +333,23 @@ export default async function LessonPage({
             <p className="m-0 leading-7 text-ink-soft">{lesson.extend}</p>
           </section>
 
-          <section className="paper p-6">
+          <section id="ai-prompt" className="paper p-4 sm:p-6">
             <h2 className="m-0 mb-3 text-xl">用 AI 改这节课</h2>
-            <p className="mt-0 mb-3 text-ink-soft">
+            <p className="mt-0 mb-3 leading-7 text-ink-soft">
               把年级、兴趣补进提示词，再交给模型。要求它改主题，但不要改掉这一课要练的能力。
             </p>
-            <pre className="overflow-x-auto rounded-xl bg-ground p-4 text-sm leading-6 whitespace-pre-wrap">
+            <pre className="overflow-x-auto rounded-xl bg-ground p-4 text-sm leading-7 break-words whitespace-pre-wrap">
               {lesson.aiPrompt}
             </pre>
             <div className="mt-4">
-              <CopyButton text={lesson.aiPrompt} />
+              <CopyButton text={lesson.aiPrompt} className="w-full sm:w-auto" />
             </div>
           </section>
         </div>
 
         <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start">
-          <section className="paper p-5">
-            <h2 className="card-title">材料</h2>
-            <ul className="m-0 grid list-none gap-2 text-ink-soft">
-              {lesson.materials.map((item) => (
-                <li key={item} className="flex gap-2 leading-7">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="paper border-l-4 border-l-pop p-5">
-            <h2 className="card-title">
-              <ShieldCheck size={21} className="text-pop" aria-hidden="true" />
-              安全提醒
-            </h2>
-            <ul className="m-0 grid list-none gap-2 text-ink-soft">
-              {lesson.safety.map((item) => (
-                <li key={item} className="leading-7">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="paper p-5">
-            <h2 className="card-title">课前准备</h2>
-            <ul className="m-0 grid list-none gap-2 text-ink-soft">
-              {lesson.parentPrep.map((item) => (
-                <li key={item} className="flex gap-2 leading-7">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
           {detail ? (
-            <section className="paper p-5">
+            <section id="references" className="paper p-4 sm:p-5">
               <h2 className="card-title">
                 <BookOpen size={21} className="text-accent" aria-hidden="true" />
                 本课参考
@@ -300,12 +359,15 @@ export default async function LessonPage({
                   const source = getSource(reference.sourceId);
                   if (!source) return null;
                   return (
-                    <li key={reference.sourceId} className="border-b border-line pb-4 last:border-0 last:pb-0">
+                    <li
+                      key={reference.sourceId}
+                      className="border-b border-line pb-4 last:border-0 last:pb-0"
+                    >
                       <a
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-start gap-1 text-sm font-semibold leading-6 text-ink hover:text-accent"
+                        className="inline-flex items-start gap-1 text-sm leading-6 font-semibold text-ink hover:text-accent"
                       >
                         {source.title}
                         <ArrowUpRight size={14} className="mt-1 shrink-0" aria-hidden="true" />
@@ -318,7 +380,10 @@ export default async function LessonPage({
                   );
                 })}
               </ul>
-              <Link href="/references" className="mt-4 inline-flex items-center gap-1 text-sm text-accent hover:underline">
+              <Link
+                href="/references"
+                className="mt-4 inline-flex items-center gap-1 text-sm text-accent hover:underline"
+              >
                 查看全部课程参考
                 <ArrowRight size={14} />
               </Link>
@@ -327,32 +392,35 @@ export default async function LessonPage({
         </aside>
       </div>
 
-      <div className="no-print mt-6 flex flex-wrap items-center gap-3">
-        <ProgressToggle slug={lesson.slug} />
-        <p className="m-0 text-sm text-ink-soft">{lesson.nextHint}</p>
+      <div className="no-print mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <ProgressToggle slug={lesson.slug} className="w-full sm:w-auto" />
+        <p className="m-0 text-sm leading-6 text-ink-soft">{lesson.nextHint}</p>
       </div>
 
-      <nav className="no-print mt-8 flex flex-wrap justify-between gap-3" aria-label="课程翻页">
+      <nav
+        className="no-print mt-6 grid gap-3 sm:mt-8 sm:flex sm:items-center sm:justify-between"
+        aria-label="课程翻页"
+      >
         {prev ? (
-          <Link href={`/lessons/${prev.slug}`} className="btn btn-ghost">
-            <ArrowLeft size={17} />
+          <Link href={`/lessons/${prev.slug}`} className="btn btn-ghost w-full min-w-0 sm:w-auto">
+            <ArrowLeft size={17} className="shrink-0" />
             上一课：{prev.title}
           </Link>
         ) : (
-          <Link href="/path" className="btn btn-ghost">
-            <ArrowLeft size={17} />
+          <Link href="/path" className="btn btn-ghost w-full min-w-0 sm:w-auto">
+            <ArrowLeft size={17} className="shrink-0" />
             返回课程路径
           </Link>
         )}
         {next ? (
-          <Link href={`/lessons/${next.slug}`} className="btn btn-primary">
+          <Link href={`/lessons/${next.slug}`} className="btn btn-primary w-full min-w-0 sm:w-auto">
             下一课：{next.title}
-            <ArrowRight size={17} />
+            <ArrowRight size={17} className="shrink-0" />
           </Link>
         ) : (
-          <Link href="/customize" className="btn btn-primary">
+          <Link href="/customize" className="btn btn-primary w-full min-w-0 sm:w-auto">
             去定制下一阶段
-            <ArrowRight size={17} />
+            <ArrowRight size={17} className="shrink-0" />
           </Link>
         )}
       </nav>

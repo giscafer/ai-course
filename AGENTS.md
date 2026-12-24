@@ -8,6 +8,7 @@
 - 站点：https://ai-course.giscafer.com
 - 默认分支：`main`
 - 发布：推送到 `main` 后由 Vercel 部署
+- 每次完成改动并验证后，默认自动 commit 并 push 到 `main`
 
 ## 内容约定
 

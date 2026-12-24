@@ -3,7 +3,15 @@
 import { Check, Copy } from "@phosphor-icons/react";
 import { useState } from "react";
 
-export function CopyButton({ text, label = "复制提示词" }: { text: string; label?: string }) {
+export function CopyButton({
+  text,
+  label = "复制提示词",
+  className = "",
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -17,7 +25,7 @@ export function CopyButton({ text, label = "复制提示词" }: { text: string; 
   }
 
   return (
-    <button type="button" className="btn btn-ghost" onClick={copy}>
+    <button type="button" className={`btn btn-ghost ${className}`} onClick={copy}>
       {copied ? <Check size={18} /> : <Copy size={18} />}
       {copied ? "已复制" : label}
     </button>
